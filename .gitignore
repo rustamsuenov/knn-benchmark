@@ -10,3 +10,7 @@ venv/
 *.png
 
 .env
+
+!results/*.csv
+!results/*.png
+.pytest_cache/

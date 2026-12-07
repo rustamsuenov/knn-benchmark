@@ -1,4 +1,6 @@
 import time
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -8,6 +10,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, f1_score
+
+RESULTS = Path(__file__).resolve().parent.parent / "results"
+RESULTS.mkdir(exist_ok=True)
 
 X, y = load_breast_cancer(return_X_y=True)
 X_train, X_test, y_train, y_test = train_test_split(
@@ -59,8 +64,8 @@ df = pd.DataFrame(rows)
 df = df.sort_values(["metric", "k", "predict_time_ms_mean"])
 print(df.to_string(index=False))
 
-df.to_csv("knn_results_grid.csv", index=False)
-print("\nSaved: knn_results_grid.csv")
+df.to_csv(RESULTS / "breast_cancer.csv", index=False)
+print("\nSaved: results/breast_cancer.csv")
 import matplotlib.pyplot as plt
 
 # График времени предсказания для одной метрики, например euclidean
@@ -74,4 +79,6 @@ plt.xlabel("k")
 plt.ylabel("Среднее время предсказания (мс)")
 plt.title("kNN: время предсказания vs k (метрика: евклидово)")
 plt.legend()
+plt.savefig(RESULTS / "breast_cancer.png", dpi=150, bbox_inches="tight")
+print("Saved: results/breast_cancer.png")
 plt.show()

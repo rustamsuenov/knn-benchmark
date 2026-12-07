@@ -35,7 +35,7 @@
 | `research/knn_breast_cancer.py` | Breast Cancer Wisconsin, 569 объектов, 30 признаков | Качество и время классификации при k = 1, 5, 15, 25, две метрики |
 | `research/knn_dimensions.py` | Синтетические, равномерное распределение | Влияние размерности и числа точек на время поиска |
 
-Первый эксперимент лёг в основу моей опубликованной работы о методах поиска соседей в kNN. Второй добавлен в декабре 2026 года и в публикацию не входил.
+Первый эксперимент лёг в основу моей работы, опубликованной в [сборнике республиканской студенческой конференции, часть 1, с. 297](https://www.kstu.kz/wp-content/uploads/2025/11/Respublikaly-Studenttik-Konferentsiya-ZHina-y-1-B-LIM.pdf) (КарТУ, PDF). Второй добавлен в декабре 2026 года и в публикацию не входил.
 
 На Breast Cancer все три метода дают одинаковые accuracy и F1 при одинаковых k и метрике: они точные и находят одних и тех же соседей. Поэтому выбор метода здесь влияет на скорость, а не на качество. Выборка маленькая, время составляет единицы миллисекунд и заметно меняется между запусками, так что выводы о скорости лучше делать по второму эксперименту.
 
@@ -84,4 +84,4 @@ A reproducible benchmark of three exact nearest-neighbour search methods in scik
 
 On 20,000 uniformly distributed points, KD-tree was roughly 10 to 20 times faster than brute force at d = 2 (two runs), the methods were close at d = 8, and brute force was consistently faster from d = 12 upwards. All methods are exact, so on the Breast Cancer Wisconsin dataset they give identical accuracy and F1. Timings use a single thread and the median of 7 runs; absolute values depend on hardware.
 
-The Breast Cancer experiment is the basis of my published student research. The dimensionality experiment was added in December 2026 and is not part of that publication.
+The Breast Cancer experiment is the basis of my student paper, published in the [proceedings of the Republican Student Conference, part 1, p. 297](https://www.kstu.kz/wp-content/uploads/2025/11/Respublikaly-Studenttik-Konferentsiya-ZHina-y-1-B-LIM.pdf) (PDF, in Russian). The dimensionality experiment was added in December 2026 and is not part of that publication.
